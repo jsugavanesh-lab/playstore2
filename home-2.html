@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="AppZone – Experience the future of app discovery with incredible animations and an exciting new way to explore apps." />
+    <title>AppZone – Next-Gen App Store Experience</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+        /* Extra styles specific to home-2 */
+        .h2-hero {
+            min-height: 100vh;
+            background: #0d0b1e;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .h2-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(108, 92, 231, .25) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 206, 255, .2) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 90%, rgba(253, 121, 168, .2) 0%, transparent 50%);
+        }
+
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glitch-text::before {
+            left: 2px;
+            animation: glitch-1 3s infinite linear;
+            clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+        }
+
+        .glitch-text::after {
+            left: -2px;
+            animation: glitch-2 3s infinite linear;
+            clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+        }
+
+        @keyframes glitch-1 {
+
+            0%,
+            90%,
+            100% {
+                transform: translate(0);
+            }
+
+            92% {
+                transform: translate(-3px, 1px);
+            }
+
+            94% {
+                transform: translate(3px, -1px);
+            }
+
+            96% {
+                transform: translate(-2px, 2px);
+            }
+        }
+
+        @keyframes glitch-2 {
+
+            0%,
+            90%,
+            100% {
+                transform: translate(0);
+            }
+
+            92% {
+                transform: translate(3px, -1px);
+            }
+
+            94% {
+                transform: translate(-3px, 1px);
+            }
+
+            96% {
+                transform: translate(2px, -2px);
+            }
+        }
+
+        .neon-card {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .08);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neon-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .neon-card:hover::before {
+            opacity: 1;
+        }
+
+        .neon-card:hover {
+            border-color: rgba(108, 92, 231, .4);
+            box-shadow: 0 0 40px rgba(108, 92, 231, .2), 0 0 80px rgba(0, 206, 255, .1);
+            transform: translateY(-6px);
+        }
+
+        .neon-text {
+            color: #fff;
+        }
+
+        .neon-text-muted {
+            color: rgba(255, 255, 255, .55);
+        }
+
+        .orbit-rings {
+            position: absolute;
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 500px;
+            height: 500px;
+            display: none;
+        }
+
+        @media (min-width: 1200px) {
+            .orbit-rings {
+                display: block;
+            }
+        }
+
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(108, 92, 231, .25);
+        }
+
+        .ring-1 {
+            inset: 60px;
+            animation: spin 20s linear infinite;
+        }
+
+        .ring-2 {
+            inset: 30px;
+            animation: spin 15s linear infinite reverse;
+        }
+
+        .ring-3 {
+            inset: 0;
+            animation: spin 30s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .orbit-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 12px 3px rgba(108, 92, 231, .6);
+        }
+
+        .orbit-dot-2 {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--secondary);
+            box-shadow: 0 0 10px 3px rgba(0, 206, 255, .6);
+        }
+
+        .center-sphere {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 0 60px rgba(108, 92, 231, .5);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, .4);
+            font-size: .78rem;
+            font-weight: 600;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-8px);
+            }
+        }
+
+        [data-theme="light"] .h2-hero {
+            background: linear-gradient(135deg, #0d0b1e 0%, #1a1730 100%);
+        }
+
+        /* Bento grid */
+        .bento-grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto;
+        }
+
+        .bento-1 {
+            grid-column: span 2;
+        }
+
+        .bento-tall {
+            grid-row: span 2;
+        }
+
+        @media (max-width: 991px) {
+            .bento-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .bento-1 {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-1 {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+
+<body class="loading">
+
+    <!-- Preloader -->
+    <div class="az-preloader">
+        <img src="assets/img/icons/ico-verified.png" alt="AppZone" width="64" class="mb-3">
+        <div class="preloader-spinner"></div>
+    </div>
+
+    <!-- NAVBAR (same) -->
+    <header>
+        <nav class="az-navbar navbar navbar-expand-lg" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand py-0" href="index.html"
+                    style="color:var(--primary);font-weight:800;display:flex;align-items:center;">
+                    <img src="assets/img/icons/ico-verified.png" alt="AppZone" width="32" class="me-2">
+                    AppZone
+                </a>
+                <div class="d-flex align-items-center gap-2 d-lg-none ms-auto">
+                    <button class="theme-toggle" aria-label="Toggle theme"></button>
+                    <button class="btn border-0 p-0" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#mobileMenu">
+                        <i class="bi bi-list fs-4" style="color:var(--text)"></i>
+                    </button>
+                </div>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto gap-1">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home 1</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="home-2.html">Home 2</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                                data-bs-toggle="dropdown">Apps</a>
+                            <ul class="dropdown-menu border-0 shadow-lg"
+                                style="background:var(--surface);border-radius:var(--radius-lg)!important;min-width:220px;padding:8px;">
+                                <li><a class="dropdown-item rounded-2 mb-1" href="services.html"
+                                        style="color:var(--text);font-weight:500;padding:10px 14px;"><img
+                                            src="assets/img/icons/cat-education.png" alt="Education" width="16"
+                                            class="me-1" style="vertical-align:text-bottom;"> Education
+                                        Apps</a></li>
+                                <li><a class="dropdown-item rounded-2 mb-1" href="services.html#info"
+                                        style="color:var(--text);font-weight:500;padding:10px 14px;"><img
+                                            src="assets/img/icons/cat-news.png" alt="News" width="16" class="me-1"
+                                            style="vertical-align:text-bottom;"> Info &amp; News</a></li>
+                                <li><a class="dropdown-item rounded-2 mb-1" href="services.html#entertain"
+                                        style="color:var(--text);font-weight:500;padding:10px 14px;"><img
+                                            src="assets/img/icons/cat-games.png" alt="Games" width="16" class="me-1"
+                                            style="vertical-align:text-bottom;"> Entertainment</a></li>
+                                <li><a class="dropdown-item rounded-2" href="services.html#productivity"
+                                        style="color:var(--text);font-weight:500;padding:10px 14px;"><img
+                                            src="assets/img/icons/cat-productivity.png" alt="Productivity" width="16"
+                                            class="me-1" style="vertical-align:text-bottom;"> Productivity</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                        <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="theme-toggle" aria-label="Toggle theme"></button>
+                        <a href="login.html"
+                            class="nav-auth-btn text-decoration-none px-3 py-2 rounded-pill fw-semibold"
+                            style="border:2px solid var(--primary);color:var(--primary);font-size:.88rem;">Login</a>
+                        <a href="register.html"
+                            class="nav-auth-btn filled text-decoration-none px-3 py-2 rounded-pill fw-semibold"
+                            style="background:var(--primary);color:#fff;border:2px solid var(--primary);font-size:.88rem;">Sign
+                            Up</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="offcanvas offcanvas-end az-offcanvas" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title"><img src="assets/img/icons/ico-verified.png" alt="AppZone" width="34" class="me-2">AppZone</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <nav>
+                <a href="index.html" class="nav-link d-block"><img src="assets/img/icons/ico-verified.png" width="18"
+                        class="me-2"> Home 1</a>
+                <a href="home-2.html" class="nav-link active d-block"><img src="assets/img/icons/ico-fast.png" width="18"
+                        class="me-2"> Home 2</a>
+                <a href="services.html" class="nav-link d-block"><img src="assets/img/icons/cat-productivity.png"
+                        width="18" class="me-2"> Apps &amp; Services</a>
+                <a href="about.html" class="nav-link d-block"><img src="assets/img/icons/ico-verified.png" width="18"
+                        class="me-2"> About</a>
+                <a href="blog.html" class="nav-link d-block"><img src="assets/img/icons/cat-news.png" width="18"
+                        class="me-2"> Blog</a>
+                <a href="pricing.html" class="nav-link d-block"><img src="assets/img/icons/ico-picks.png" width="18"
+                        class="me-2"> Pricing</a>
+                <a href="contact.html" class="nav-link d-block"><img src="assets/img/icons/ico-users.png" width="18"
+                        class="me-2"> Contact</a>
+                <a href="dashboard.html" class="nav-link d-block"><img src="assets/img/icons/ico-picks.png" width="18"
+                        class="me-2"> Dashboard</a>
+                <hr style="border-color:var(--border);margin:16px 0;">
+                <div class="d-flex flex-column gap-2">
+                    <a href="login.html" class="btn-outline-custom text-center">Login</a>
+                    <a href="register.html" class="btn-primary-custom text-center justify-content-center">Sign Up</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <main>
+
+        <!-- ===== HERO – DARK ANIMATED ===== -->
+        <section id="hero" class="hero-section hero-gradient reveal">
+            <!-- Particle field -->
+            <div class="particle-field" id="particles"></div>
+
+            <!-- Orbit rings decoration -->
+            <div class="orbit-rings">
+                <div class="ring ring-1">
+                    <div class="orbit-dot" style="top:0;   left:50%;transform:translate(-50%,-50%);"></div>
+                    <div class="orbit-dot-2" style="bottom:0;left:50%;transform:translate(-50%,50%);"></div>
+                </div>
+                <div class="ring ring-2">
+                    <div class="orbit-dot"
+                        style="top:50%;right:0;transform:translate(50%,-50%);background:var(--tertiary);box-shadow:0 0 12px 3px rgba(253,121,168,.6);">
+                    </div>
+                </div>
+                <div class="ring ring-3"></div>
+                <div class="center-sphere"><img src="assets/img/icons/ico-picks.png" alt="Featured" width="80"></div>
+            </div>
+
+            <div class="container position-relative" style="z-index:2;">
+                <div class="row">
+                    <div class="col-lg-7">
+                        <div class="d-flex align-items-center gap-2 mb-4 animate-fade-up">
+                            <span
+                                style="display:inline-flex;align-items:center;gap:8px;background:rgba(108,92,231,.2);border:1px solid rgba(108,92,231,.4);color:#a29bfe;padding:6px 16px;border-radius:999px;font-size:.82rem;font-weight:600;">
+                                <span
+                                    style="width:6px;height:6px;background:#a29bfe;border-radius:50%;animation:pulse-ring 1.5s ease infinite;"></span>
+                                Live · 150M+ Downloads Today
+                            </span>
+                        </div>
+                        <h1 class="hero-title animate-fade-up delay-1" style="color:#fff;">
+                            The Future of
+                            <br>
+                            <span class="glitch-text" data-text="App Discovery"
+                                style="background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">App
+                                Discovery</span>
+                        </h1>
+                        <p class="hero-sub neon-text-muted animate-fade-up delay-2">
+                            Experience app browsing like never before. AI-curated picks,
+                            lightning speed, and an interface built for the next billion users.
+                        </p>
+
+                        <!-- Typewriter -->
+                        <div class="animate-fade-up delay-3 mb-4"
+                            style="font-size:1.2rem;font-weight:600;color:rgba(255,255,255,.8);">
+                            Find the best
+                            <span class="typewriter-text typewriter"
+                                data-words='["Games 🎮","Learning Apps 🎓","Productivity Tools ⚡","Entertainment 🎬","Health Apps 💪"]'></span>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-3 animate-fade-up delay-4">
+                            <a href="services.html" class="btn-primary-custom"
+                                style="padding:14px 32px;font-size:1rem;">Explore Apps <i
+                                    class="bi bi-arrow-right-circle-fill"></i></a>
+                            <a href="register.html" class="btn-outline-custom"
+                                style="padding:14px 32px;font-size:1rem;border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.8);">Submit
+                                Your App</a>
+                        </div>
+
+                        <!-- Live stats bar -->
+                        <div class="d-flex flex-wrap gap-4 mt-5 animate-fade-up" style="animation-delay:.6s">
+                            <div style="color:rgba(255,255,255,.6);font-size:.85rem;">
+                                <div style="font-size:1.4rem;font-weight:900;color:#fff;">2.5M+</div>
+                                <div>Apps Available</div>
+                            </div>
+                            <div style="color:rgba(255,255,255,.6);font-size:.85rem;">
+                                <div style="font-size:1.4rem;font-weight:900;color:#fff;">150M+</div>
+                                <div>Active Users</div>
+                            </div>
+                            <div style="color:rgba(255,255,255,.6);font-size:.85rem;">
+                                <div style="font-size:1.4rem;font-weight:900;color:#fff;">4.9★</div>
+                                <div>Average Rating</div>
+                            </div>
+                            <div style="color:rgba(255,255,255,.6);font-size:.85rem;">
+                                <div style="font-size:1.4rem;font-weight:900;color:#fff;">$0</div>
+                                <div>To Get Started</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="scroll-indicator">
+                <span>Scroll to explore</span>
+                <i class="bi bi-chevron-double-down" style="font-size:1.1rem;"></i>
+            </div>
+        </section>
+
+        <!-- ===== MARQUEE ===== -->
+        <div class="marquee-wrapper" style="background:var(--surface);">
+            <div class="marquee-track">
+                <span class="marquee-item"><i class="bi bi-star-fill"></i> 2.5 Million Apps</span>
+                <span class="marquee-item"><i class="bi bi-globe"></i> 180+ Countries</span>
+                <span class="marquee-item"><i class="bi bi-shield-check"></i> 100% Verified</span>
+                <span class="marquee-item"><i class="bi bi-lightning-charge"></i> Instant Download</span>
+                <span class="marquee-item"><i class="bi bi-people-fill"></i> 150M+ Users</span>
+                <span class="marquee-item"><i class="bi bi-trophy-fill"></i> Award Winning</span>
+                <span class="marquee-item"><i class="bi bi-phone-fill"></i> Cross Platform</span>
+                <span class="marquee-item"><i class="bi bi-patch-check-fill"></i> Editor's Choice</span>
+                <!-- Repeat for seamless loop -->
+                <span class="marquee-item"><i class="bi bi-star-fill"></i> 2.5 Million Apps</span>
+                <span class="marquee-item"><i class="bi bi-globe"></i> 180+ Countries</span>
+                <span class="marquee-item"><i class="bi bi-shield-check"></i> 100% Verified</span>
+                <span class="marquee-item"><i class="bi bi-lightning-charge"></i> Instant Download</span>
+                <span class="marquee-item"><i class="bi bi-people-fill"></i> 150M+ Users</span>
+                <span class="marquee-item"><i class="bi bi-trophy-fill"></i> Award Winning</span>
+                <span class="marquee-item"><i class="bi bi-phone-fill"></i> Cross Platform</span>
+                <span class="marquee-item"><i class="bi bi-patch-check-fill"></i> Editor's Choice</span>
+            </div>
+        </div>
+
+        <!-- ===== BENTO GRID – FEATURES ===== -->
+        <section>
+            <div class="container">
+                <div class="text-center mb-5 reveal">
+                    <span class="section-tag">Why AppZone Is Different</span>
+                    <h2 class="section-title">Engineered for the <span
+                            style="background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Next
+                            Generation</span></h2>
+                </div>
+                <div class="bento-grid">
+                    <!-- Big card -->
+                    <div class="bento-1 reveal">
+                        <div class="reveal"
+                            style="background:linear-gradient(135deg,var(--primary) 0%,#a29bfe 50%,var(--secondary) 100%);border-radius:var(--radius-xl);padding:56px 40px;text-align:center;position:relative;overflow:hidden;">
+                            <span class="section-tag d-inline-flex align-items-center gap-2"
+                                style="background:rgba(255,255,255,.2);color:#fff;">
+                                <img src="assets/img/icons/ico-fast.png" width="16" alt=""
+                                    style="filter:brightness(0) invert(1);"> Start Today
+                            </span>
+                            <div class="mb-3"><img src="assets/img/icons/ico-users.png" alt="AI" width="64"></div>
+                            <h4 style="font-weight:800;">AI-Powered Recommendations</h4>
+                            <p class="text-muted small">Our machine learning engine learns your preferences and
+                                serves the perfect app at the perfect time — everytime.</p>
+                            <a href="services.html" class="btn-primary-custom mt-3"
+                                style="padding:8px 20px;font-size:.85rem;">See How It Works <i
+                                    class="bi bi-arrow-right"></i></a>
+                        </div>
+                        <div style="animation:float 4s ease-in-out infinite;flex-shrink:0;"><img
+                                src="assets/img/icons/ico-fast.png" alt="Fast" width="100"></div>
+                    </div>
+                </div>
+                <!-- Tall card -->
+                <div class="bento-tall reveal delay-1">
+                    <div class="az-card h-100 text-center"
+                        style="background:linear-gradient(160deg,rgba(var(--tertiary-rgb),.1),rgba(var(--primary-rgb),.06));">
+                        <div class="mb-3"><img src="assets/img/icons/cat-news.png" alt="Global" width="64"></div>
+                        <h5 style="font-weight:800;">Available Worldwide</h5>
+                        <p class="text-muted small">Apps in 180+ countries, 50+ languages, on every major platform.
+                        </p>
+                        <div style="margin-top:20px;">
+                            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                                <span class="tag tag-primary">Android</span>
+                                <span class="tag tag-secondary">iOS</span>
+                                <span class="tag tag-tertiary">Web</span>
+                                <span class="tag" style="background:rgba(253,126,20,.1);color:#fd7e14;">Windows</span>
+                                <span class="tag" style="background:rgba(32,201,151,.1);color:#20c997;">macOS</span>
+                            </div>
+                        </div>
+                        <div class="mt-4"><img src="assets/img/icons/ico-picks.png" alt="Globe" width="48"></div>
+                        <p class="text-muted small mt-3">Join users from every corner of the globe.</p>
+                    </div>
+                </div>
+                <!-- Small cards -->
+                <div class="reveal delay-2">
+                    <div class="az-card" style="background:rgba(var(--secondary-rgb),.07);">
+                        <div class="mb-3"><img src="assets/img/icons/ico-fast.png" alt="Fast" width="48"></div>
+                        <h5 style="font-weight:800;">0.3s Load Time</h5>
+                        <p class="text-muted small mb-0">Blazing fast CDN with 200+ edge locations globally.</p>
+                    </div>
+                </div>
+                <div class="reveal delay-1">
+                    <div class="az-card" style="background:rgba(var(--tertiary-rgb),.07);">
+                        <div class="mb-3"><img src="assets/img/icons/ico-verified.png" alt="Secure" width="48">
+                        </div>
+                        <h5 style="font-weight:800;">Bank-Level Security</h5>
+                        <p class="text-muted small mb-0">Every app scanned with multi-layer malware detection before
+                            listing.</p>
+                    </div>
+                </div>
+                <div class="reveal delay-3">
+                    <div class="az-card" style="background:rgba(var(--primary-rgb),.07);">
+                        <div class="mb-3"><img src="assets/img/icons/ico-picks.png" alt="Premium" width="48"></div>
+                        <h5 style="font-weight:800;">Premium Curation</h5>
+                        <p class="text-muted small mb-0">Our editorial team hand-picks 100+ apps daily for quality.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- ===== TOP APPS ANIMATED CARDS ===== -->
+        <section style="background:var(--surface-2);">
+            <div class="container">
+                <div class="d-flex align-items-end justify-content-between mb-5 flex-wrap gap-3">
+                    <div class="reveal">
+                        <span class="section-tag">🔥 Trending Now</span>
+                        <h2 class="section-title mb-0">Hot This Week</h2>
+                    </div>
+                    <a href="services.html" class="btn-outline-custom reveal">All Apps <i
+                            class="bi bi-arrow-right"></i></a>
+                </div>
+                <div class="row g-4">
+                    <div class="col-sm-6 col-lg-4 reveal">
+                        <div class="app-card glow-card">
+                            <div class="mb-3"><img src="assets/img/icons/app-edulearn.png" alt="EduLearn" width="72">
+                            </div>
+                            <div class="d-flex justify-content-between align-items-start w-100">
+                                <div>
+                                    <div class="app-name">EduLearn Pro</div>
+                                    <div class="app-cat">Education</div>
+                                </div>
+                                <span class="tag tag-primary" style="flex-shrink:0;">#1 Education</span>
+                            </div>
+                            <div class="app-rating my-2"><i class="bi bi-star-fill"></i><i
+                                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                    class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><span>4.5 · 22K
+                                    reviews</span></div>
+                            <p class="small text-muted mb-0">Interactive lessons, AI tutor, and gamified learning for
+                                all ages.</p>
+                            <button class="btn-primary-custom mt-3 w-100 justify-content-center"
+                                style="padding:8px;">Install Free</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-4 reveal delay-1">
+                        <div class="app-card glow-card">
+                            <div class="mb-3"><img src="assets/img/icons/app-pixelrush.png" alt="PixelRush" width="72">
+                            </div>
+                            <div class="d-flex justify-content-between align-items-start w-100">
+                                <div>
+                                    <div class="app-name">StreamMax</div>
+                                    <div class="app-cat">Entertainment</div>
+                                </div>
+                                <span class="tag tag-secondary" style="flex-shrink:0;">#1 Streaming</span>
+                            </div>
+                            <div class="app-rating my-2"><i class="bi bi-star-fill"></i><i
+                                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><span>5.0 · 45K
+                                    reviews</span></div>
+                            <p class="small text-muted mb-0">Stream 10,000+ movies, shows, and original content in 4K
+                                HDR.</p>
+                            <button class="btn-primary-custom mt-3 w-100 justify-content-center"
+                                style="padding:8px;">Install Free</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-4 reveal delay-2">
+                        <div class="app-card glow-card">
+                            <div class="mb-3"><img src="assets/img/icons/app-taskmaster.png" alt="FocusFlow" width="72">
+                            </div>
+                            <div class="d-flex justify-content-between align-items-start w-100">
+                                <div>
+                                    <div class="app-name">FocusFlow</div>
+                                    <div class="app-cat">Productivity</div>
+                                </div>
+                                <span class="tag tag-tertiary" style="flex-shrink:0;">#1 Productivity</span>
+                            </div>
+                            <div class="app-rating my-2"><i class="bi bi-star-fill"></i><i
+                                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                    class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><span>4.7 · 18K
+                                    reviews</span></div>
+                            <p class="small text-muted mb-0">Pomodoro timer, task boards, habit tracking, and deep work
+                                mode.</p>
+                            <button class="btn-primary-custom mt-3 w-100 justify-content-center"
+                                style="padding:8px;">Install Free</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ANIMATED CTA ===== -->
+        <section style="padding:80px 0;overflow:hidden;position:relative;">
+            <div class="blob blob-1" style="opacity:.12;"></div>
+            <div class="blob blob-2" style="opacity:.12;"></div>
+            <div class="container text-center position-relative" style="z-index:1;">
+                <div class="reveal">
+                    <div class="mb-3" style="animation:float 3s ease-in-out infinite;"><img
+                            src="assets/img/icons/ico-fast.png" alt="Rocket" width="80"></div>
+                    <h2 class="section-title" style="font-size:clamp(2rem,5vw,3.2rem);">Ready to Launch Your App?</h2>
+                    <p class="section-subtitle center mb-4">Join 50,000+ developers who trust AppZone to reach the
+                        world.</p>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a href="register.html" class="btn-primary-custom"
+                            style="padding:16px 40px;font-size:1.1rem;">Start for Free <i
+                                class="bi bi-rocket-takeoff-fill"></i></a>
+                        <a href="pricing.html" class="btn-outline-custom"
+                            style="padding:16px 40px;font-size:1.1rem;">View Plans</a>
+                    </div>
+                    <p class="mt-3 text-muted small">No credit card required · Free plan available forever</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="az-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand"
+                        style="color:var(--primary);font-weight:800;font-size:1.5rem;display:flex;align-items:center;margin-bottom:1rem;">
+                        <img src="assets/img/icons/ico-verified.png" alt="AppZone" width="32" class="me-2">
+                        AppZone
+                    </div>
+                    <p class="footer-desc">Your ultimate app discovery platform. Find, install, and share the best apps
+                        for every device.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6>Company</h6>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="services.html">Apps</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6>Support</h6>
+                    <ul>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="404.html">404</a></li>
+                        <li><a href="coming-soon.html">Coming Soon</a></li>
+                        <li><a href="#">Privacy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6>Newsletter</h6>
+                    <p style="color:var(--text-muted);font-size:.88rem;margin-bottom:14px;">Get weekly app picks and
+                        platform news.</p>
+                    <form class="newsletter-form" onsubmit="return false;">
+                        <input type="email" placeholder="Your email" />
+                        <button type="submit"><i class="bi bi-send-fill"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span>© 2026 <strong>AppZone</strong>. All rights reserved.</span>
+                <div class="d-flex gap-3">
+                    <a href="#" style="color:var(--text-muted);font-size:.82rem;">Privacy</a>
+                    <a href="#" style="color:var(--text-muted);font-size:.82rem;">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <!-- Custom JS -->
+    <script src="assets/js/main.js" defer></script>
+    <script>
+        // Generate particles
+        (function () {
+            const field = document.getElementById('particles');
+            if (!field) return;
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = Math.random() * 8 + 3;
+                p.style.cssText = `
+        width:${size}px;height:${size}px;
+        left:${Math.random() * 100}%;
+        animation-duration:${Math.random() * 15 + 8}s;
+        animation-delay:${Math.random() * 10}s;
+        opacity:${Math.random() * .5 + .1};
+      `;
+                field.appendChild(p);
+            }
+        })();
+    </script>
+</body>
+
+</html>
